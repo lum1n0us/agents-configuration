@@ -48,18 +48,21 @@ A mixed PR loads each matching type. Mark an untouched axis skipped. Each materi
 
 Without subagents, review in this order: correctness, security, architecture, readability, performance. Keep refutation as a self-check.
 
-A finding that invalidates the approach reopens the approach gate. A change to agreed intent or scope reopens the intent gate. Otherwise, finish the review and give the human reviewer all findings and the score.
+A finding that changes the recorded root cause or invalidates the approach reopens the approach gate. A change to agreed intent or scope reopens the intent gate. Otherwise, finish the review and give the human reviewer all findings and the score.
 
 ## Report
 
 ```
 intent: <problem and required behaviour> (source: <explicit source, or confirmer and record>)
+root cause (bug fix): path/to/file.c:123 — <minimal code; trigger to failure>
 approach: passed by AI: <why it is sound>
 type: code   ref: <sha>   range: <base>..<head>
 axes: correctness 2 · readability 0 · architecture 1 · security skipped (no boundary change) · performance 0
 verify: V2 (ci@<sha>: linux/x86_64 debug + unit, covers changed path) · delta: Changed
 notes: mixed scope: 3 unrelated hunks in core/iwasm/common/wasm_runtime_common.c
 ```
+
+Omit the root cause line when the change does not fix an existing failure with a code-level cause.
 
 Label findings and score as the AI assessment. The human reviewer adds the final result and the reason for any rejected finding or changed score.
 

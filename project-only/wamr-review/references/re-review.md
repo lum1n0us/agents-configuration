@@ -3,6 +3,7 @@
 After the author updates a reviewed PR, compare the new and old heads. Start at the earliest affected gate:
 
 - Intent or scope changed: load `references/intent.md`. After it passes, load `references/approach.md` and review the existing approach against the new intent.
+- Root cause changed: load `references/approach.md` and review the approach against the new root cause.
 - Approach changed: load `references/approach.md`. After it passes, continue to execution.
 - Neither changed: load `references/execution.md` and use the delta procedure below.
 
